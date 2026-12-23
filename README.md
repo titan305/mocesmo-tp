@@ -109,11 +109,28 @@ All algorithms receive the same number of objective evaluations; the drivers
 assert budget equality and raise if it is violated. The reference front is the
 non-dominated subset of the union of all solutions from all methods and seeds.
 
+## End-to-end reproduction from the two flat Zenodo records
+
+Download the 25 data files into one folder (for example `data_pkg/`) and the
+20 code files into another folder (for example `code_pkg/`), then run:
+
+```bash
+python -m pip install -r data_pkg/requirements.txt -r code_pkg/requirements.txt
+cd data_pkg && python build_instances.py && cd ..
+INSTANCES_DIR="$PWD/data_pkg/outputs" RESULTS_DIR="$PWD/code_pkg/results" \
+  python code_pkg/run_corrected_comparison.py
+```
+
+The instance builder writes `malartic_instance.npz`, `rouyn_instance.npz` and
+`sturgeon_instance.npz` into `data_pkg/outputs/`. Substitute any other
+`run_*.py` driver in the last command as needed. On Windows, set the two paths
+with `$env:INSTANCES_DIR` and `$env:RESULTS_DIR` in PowerShell instead.
+
 ## Permanent archive
 
 A permanent archival copy with a DOI is available at
-https://doi.org/10.5281/zenodo.25028412 ; the data-reconstruction package is at
-https://doi.org/10.5281/zenodo.25028690 .
+https://doi.org/10.5281/zenodo.25550433 ; the data-reconstruction package is at
+https://doi.org/10.5281/zenodo.25550495 .
 
 ## Licence
 
